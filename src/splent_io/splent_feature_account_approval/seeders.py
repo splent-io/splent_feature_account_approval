@@ -2,9 +2,7 @@ from splent_framework.seeders.BaseSeeder import BaseSeeder
 
 
 class SplentFeatureAccountApprovalSeeder(BaseSeeder):
-    def run(self):
-        data = [
-            # Create any Model object you want to make seed
-        ]
+    """Nothing to seed: requests come from the sign-up form."""
 
-        self.seed(data)
+    def run(self):
+        self.seed([])

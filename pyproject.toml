@@ -39,23 +39,34 @@ exclude = ["*.tests", "*.tests.*"]
 cli_version = "1.63.1"
 
 [tool.splent.contract]
-description = "account_approval feature"
+description = "Sign-ups file a request that an administrator approves or rejects"
+archetype = "full"
 
 [tool.splent.contract.provides]
-routes = ["/account_approval"]
+routes     = ["/admin/account-requests", "/admin/account-requests/<int:request_id>/approve", "/admin/account-requests/<int:request_id>/reopen", "/admin/account-requests/<int:request_id>/reject"]
 blueprints = ["account_approval_bp"]
-models = []
-commands = []
+models     = ["AccountRequest"]
+commands   = ["pending"]
+hooks      = []
+services   = ["AccountApprovalService"]
+signals    = ["account-approved"]
+translations = ["es"]
+docker     = []
+
+[tool.splent.contract.provides.commands_help]
+pending = { usage = "", help = "List the account requests waiting for an administrator." }
 
 [tool.splent.contract.requires]
-features = []
-env_vars = []
+features = ["auth", "signup"]
+env_vars = ["ACCOUNT_APPROVAL_DOMAINS"]
+signals  = ["signup-submitting", "user-deleting", "user-enabled", "user-registered"]
 
 [tool.splent.contract.extensible]
-services = []
-templates = []
-models = []
-hooks = []
-routes = false
+services  = ["AccountApprovalService"]
+templates = ["account_approval/admin_requests.html"]
+models    = ["AccountRequest"]
+hooks     = []
+routes    = true
 
 [tool.splent.config]
+ACCOUNT_APPROVAL_DOMAINS = ""

@@ -1,21 +1,23 @@
-"""
-CLI commands contributed by splent_feature_account_approval.
-
-These commands are auto-discovered by the framework and exposed in the
-SPLENT CLI under the ``feature:account_approval`` group.
-
-Usage::
-
-    splent feature:account_approval hello
-"""
+"""CLI commands of splent_feature_account_approval (feature:account_approval)."""
 
 import click
+from flask.cli import with_appcontext
 
 
-@click.command("hello")
-def hello():
-    """An example command. Replace it with your own."""
-    click.echo("  Hello from splent_feature_account_approval!")
+@click.command("pending")
+@with_appcontext
+def pending():
+    """List the account requests waiting for an administrator."""
+    from splent_io.splent_feature_account_approval.services import (
+        AccountApprovalService,
+    )
+
+    service = AccountApprovalService()
+    rows = service.pending()
+    if not rows:
+        click.echo("  No pending requests.")
+    for r in rows:
+        click.echo(f"  #{r.id}  {r.user.email:<35} {r.profile_label:<26} {r.full_name}")
 
 
-cli_commands = [hello]
+cli_commands = [pending]

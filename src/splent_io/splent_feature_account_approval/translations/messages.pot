@@ -1,0 +1,162 @@
+# Translations template for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-11-13 14:07+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: src/splent_io/splent_feature_account_approval/__init__.py:54
+#: src/splent_io/splent_feature_account_approval/templates/account_approval/admin_requests.html:3
+#: src/splent_io/splent_feature_account_approval/templates/account_approval/admin_requests.html:7
+msgid "Access requests"
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/__init__.py:73
+#, python-format
+msgid "Only %(domains)s addresses."
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/forms.py:19
+msgid "Full name"
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/forms.py:27
+#: src/splent_io/splent_feature_account_approval/templates/account_approval/admin_requests.html:15
+#: src/splent_io/splent_feature_account_approval/templates/account_approval/admin_requests.html:47
+msgid "Profile"
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/forms.py:36
+#: src/splent_io/splent_feature_account_approval/templates/account_approval/admin_requests.html:15
+msgid "What for"
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/models.py:12
+msgid "Lab staff"
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/models.py:13
+msgid "PhD"
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/models.py:14
+msgid "Bachelor's / Master's thesis"
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/models.py:15
+msgid "Student (course)"
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/models.py:16
+msgid "Other"
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/models.py:22
+msgid "Pending"
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/models.py:22
+msgid "Approved"
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/models.py:22
+msgid "Rejected"
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/routes.py:40
+#: src/splent_io/splent_feature_account_approval/routes.py:51
+msgid "That request is no longer pending."
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/routes.py:42
+#, python-format
+msgid "Account of %(email)s approved: they can log in now."
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/routes.py:53
+#, python-format
+msgid "Request of %(email)s rejected."
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/routes.py:62
+msgid "Only a rejected request can be reopened."
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/routes.py:64
+#, python-format
+msgid "Request of %(email)s pending again."
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/signals.py:40
+#, python-format
+msgid "Only %(domains)s addresses are accepted."
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/signals.py:43
+msgid ""
+"Request sent. You will be able to log in once an administrator approves "
+"it."
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/templates/account_approval/admin_requests.html:10
+msgid "Pending requests"
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/templates/account_approval/admin_requests.html:15
+#: src/splent_io/splent_feature_account_approval/templates/account_approval/admin_requests.html:47
+msgid "Person"
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/templates/account_approval/admin_requests.html:15
+msgid "Requested"
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/templates/account_approval/admin_requests.html:15
+msgid "Decision"
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/templates/account_approval/admin_requests.html:27
+msgid "Approve"
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/templates/account_approval/admin_requests.html:31
+msgid "Reject"
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/templates/account_approval/admin_requests.html:40
+#: src/splent_io/splent_feature_account_approval/templates/account_approval/admin_requests.html:70
+msgid "None."
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/templates/account_approval/admin_requests.html:43
+msgid "Decided"
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/templates/account_approval/admin_requests.html:47
+msgid "Status"
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/templates/account_approval/admin_requests.html:47
+msgid "When"
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/templates/account_approval/admin_requests.html:47
+msgid "Who"
+msgstr ""
+
+#: src/splent_io/splent_feature_account_approval/templates/account_approval/admin_requests.html:60
+msgid "Reopen"
+msgstr ""
+
