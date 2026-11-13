@@ -22,14 +22,16 @@
                 <td style="max-width: 28rem; white-space: pre-line">{{ r.reason }}</td>
                 <td class="text-nowrap small text-muted">{{ r.created_at.strftime('%d/%m/%Y %H:%M') }} UTC</td>
                 <td class="text-end text-nowrap">
-                    <form method="POST" action="{{ url_for('account_approval.admin_approve', request_id=r.id) }}" class="d-inline">
+                    <div class="d-inline-flex flex-wrap justify-content-end gap-2">
+                    <form method="POST" action="{{ url_for('account_approval.admin_approve', request_id=r.id) }}" class="m-0">
                         {{ form.csrf_token }}
                         <button class="btn btn-success btn-sm" type="submit">{{ _('Approve') }}</button>
                     </form>
-                    <form method="POST" action="{{ url_for('account_approval.admin_reject', request_id=r.id) }}" class="d-inline">
+                    <form method="POST" action="{{ url_for('account_approval.admin_reject', request_id=r.id) }}" class="m-0">
                         {{ form.csrf_token }}
                         <button class="btn btn-outline-danger btn-sm" type="submit">{{ _('Reject') }}</button>
                     </form>
+                    </div>
                 </td>
             </tr>
         {% endfor %}

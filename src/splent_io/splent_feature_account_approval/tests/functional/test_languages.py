@@ -63,3 +63,16 @@ def test_admin_page_in_spanish_by_default(test_client):
     for text in ("Solicitudes de acceso", "Pendientes", "Aprobar", "Doctorado"):
         assert text in html, text
     assert "Access requests" not in html
+
+
+def test_signing_up_is_asking_for_access(test_client):
+    """An account here is asked for, so signup says so, not «Sign up»."""
+    assert test_client.application.config["SIGNUP_BY_REQUEST"] is True
+    html = _text(test_client.get("/signup/"))
+    assert "<h1>Solicitar acceso</h1>" in html and "Enviar solicitud" in html
+    assert "Regístrate" not in _text(test_client.get("/login"))
+
+
+def test_asking_for_access_in_english(in_english):
+    html = _text(in_english.get("/signup/"))
+    assert "<h1>Request access</h1>" in html and "Send request" in html

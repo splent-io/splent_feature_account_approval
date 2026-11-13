@@ -25,6 +25,9 @@ account_approval_bp = create_blueprint(__name__)
 
 def init_feature(app):
     register_service(app, "AccountApprovalService", AccountApprovalService)
+    # A sign-up here asks for an account rather than opening one: signup
+    # then says «Request access» wherever it said «Sign up».
+    app.config.setdefault("SIGNUP_BY_REQUEST", True)
     _ask_at_signup()
     _register_menu()
     register_template_hook("signup.form_fields", _signup_notice)
