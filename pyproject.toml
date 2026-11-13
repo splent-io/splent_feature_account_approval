@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_account_approval"
-version = "0.0.1"
+version = "0.1.0"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "LGPL-3.0-or-later"
@@ -43,7 +43,7 @@ description = "Sign-ups file a request that an administrator approves or rejects
 archetype = "full"
 
 [tool.splent.contract.provides]
-routes     = ["/admin/account-requests", "/admin/account-requests/<int:request_id>/approve", "/admin/account-requests/<int:request_id>/reopen", "/admin/account-requests/<int:request_id>/reject"]
+routes     = ["/admin/account-requests", "/admin/account-requests/<int:request_id>/approve", "/admin/account-requests/<int:request_id>/reject", "/admin/account-requests/<int:request_id>/reopen"]
 blueprints = ["account_approval_bp"]
 models     = ["AccountRequest"]
 commands   = ["pending"]
