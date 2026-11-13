@@ -155,7 +155,9 @@ def test_people_cannot_approve_themselves(test_client):
     req = _request_of(test_client, "ada@us.es")
     login(test_client, "eve@us.es", "test1234")
     for verb in ("approve", "reject", "reopen"):
-        assert test_client.post(f"/admin/account-requests/{req.id}/{verb}").status_code in (302, 403)
+        assert test_client.post(
+            f"/admin/account-requests/{req.id}/{verb}"
+        ).status_code in (302, 403)
     assert _request_of(test_client, "ada@us.es").status == "pending"
     assert _user(test_client, "ada@us.es").is_disabled
 
@@ -166,13 +168,19 @@ def test_a_decision_is_taken_once(test_client):
     login(test_client, "admin@us.es", "test1234")
     req = _request_of(test_client, "ada@us.es")
     test_client.post(f"/admin/account-requests/{req.id}/approve")
-    html = test_client.post(f"/admin/account-requests/{req.id}/reject", follow_redirects=True).get_data(as_text=True)
+    html = test_client.post(
+        f"/admin/account-requests/{req.id}/reject", follow_redirects=True
+    ).get_data(as_text=True)
     assert "ya no está pendiente" in html
     assert _request_of(test_client, "ada@us.es").status == "approved"
     assert not _user(test_client, "ada@us.es").is_disabled
-    html = test_client.post(f"/admin/account-requests/{req.id}/reopen", follow_redirects=True).get_data(as_text=True)
+    html = test_client.post(
+        f"/admin/account-requests/{req.id}/reopen", follow_redirects=True
+    ).get_data(as_text=True)
     assert "Solo se puede reabrir" in html
-    html = test_client.post("/admin/account-requests/999/approve", follow_redirects=True).get_data(as_text=True)
+    html = test_client.post(
+        "/admin/account-requests/999/approve", follow_redirects=True
+    ).get_data(as_text=True)
     assert "ya no está pendiente" in html
 
 
@@ -188,7 +196,9 @@ def test_approved_people_can_log_in(test_client):
     test_client.post("/signup/", data=FORM)
     _make_user(test_client, "admin@us.es", role="admin")
     login(test_client, "admin@us.es", "test1234")
-    test_client.post(f"/admin/account-requests/{_request_of(test_client, 'ada@us.es').id}/approve")
+    test_client.post(
+        f"/admin/account-requests/{_request_of(test_client, 'ada@us.es').id}/approve"
+    )
     test_client.get("/logout")
     login(test_client, "ada@us.es", "analytical")
     with test_client.session_transaction() as s:

@@ -19,7 +19,11 @@ PROFILES = {
 PENDING = "pending"
 APPROVED = "approved"
 REJECTED = "rejected"
-STATUS_LABELS = {PENDING: N_("Pending"), APPROVED: N_("Approved"), REJECTED: N_("Rejected")}
+STATUS_LABELS = {
+    PENDING: N_("Pending"),
+    APPROVED: N_("Approved"),
+    REJECTED: N_("Rejected"),
+}
 
 
 class AccountRequest(db.Model):
@@ -38,9 +42,7 @@ class AccountRequest(db.Model):
     status = db.Column(db.String(12), nullable=False, default=PENDING, index=True)
     created_at = db.Column(db.DateTime, nullable=False, default=utcnow)
     decided_at = db.Column(db.DateTime)
-    decided_by_id = db.Column(
-        db.Integer, db.ForeignKey("user.id", ondelete="SET NULL")
-    )
+    decided_by_id = db.Column(db.Integer, db.ForeignKey("user.id", ondelete="SET NULL"))
 
     user = db.relationship("User", foreign_keys=[user_id])
     decided_by = db.relationship("User", foreign_keys=[decided_by_id])

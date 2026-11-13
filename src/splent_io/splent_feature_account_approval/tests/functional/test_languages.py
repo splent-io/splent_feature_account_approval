@@ -16,7 +16,10 @@ def _text(response):
 def test_signup_in_english(in_english):
     html = _text(in_english.get("/signup/"))
     assert "Full name" in html and "What for" in html
-    assert "Bachelor&#39;s / Master&#39;s thesis" in html or "Bachelor's / Master's thesis" in html
+    assert (
+        "Bachelor&#39;s / Master&#39;s thesis" in html
+        or "Bachelor's / Master's thesis" in html
+    )
     assert "Only @us.es or @alum.us.es addresses." in html
     assert "Nombre y apellidos" not in html and "Solo correos" not in html
 

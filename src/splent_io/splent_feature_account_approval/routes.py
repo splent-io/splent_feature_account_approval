@@ -32,18 +32,28 @@ def _decide(action, request_id):
     return req
 
 
-@account_approval_bp.route("/admin/account-requests/<int:request_id>/approve", methods=["POST"])
+@account_approval_bp.route(
+    "/admin/account-requests/<int:request_id>/approve", methods=["POST"]
+)
 @role_required(*ADMIN_ROLES)
 def admin_approve(request_id):
     req = _decide(lambda rid: approvals.approve(rid, current_user), request_id)
     if req is None:
         flash(_("That request is no longer pending."), "warning")
     else:
-        flash(_("Account of %(email)s approved: they can log in now.", email=req.user.email), "success")
+        flash(
+            _(
+                "Account of %(email)s approved: they can log in now.",
+                email=req.user.email,
+            ),
+            "success",
+        )
     return redirect(url_for("account_approval.admin_requests"))
 
 
-@account_approval_bp.route("/admin/account-requests/<int:request_id>/reject", methods=["POST"])
+@account_approval_bp.route(
+    "/admin/account-requests/<int:request_id>/reject", methods=["POST"]
+)
 @role_required(*ADMIN_ROLES)
 def admin_reject(request_id):
     req = _decide(lambda rid: approvals.reject(rid, current_user), request_id)
@@ -54,7 +64,9 @@ def admin_reject(request_id):
     return redirect(url_for("account_approval.admin_requests"))
 
 
-@account_approval_bp.route("/admin/account-requests/<int:request_id>/reopen", methods=["POST"])
+@account_approval_bp.route(
+    "/admin/account-requests/<int:request_id>/reopen", methods=["POST"]
+)
 @role_required(*ADMIN_ROLES)
 def admin_reopen(request_id):
     req = _decide(approvals.reopen, request_id)
