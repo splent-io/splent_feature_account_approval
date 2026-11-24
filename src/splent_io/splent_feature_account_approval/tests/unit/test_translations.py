@@ -2,6 +2,7 @@
 
 import os
 
+from babel.messages.mofile import read_mo
 from babel.messages.pofile import read_po
 
 import splent_io.splent_feature_account_approval as feature
@@ -30,9 +31,25 @@ def test_every_message_has_its_spanish():
     assert fuzzy == []
 
 
+def _messages(catalog):
+    def forms(value):
+        return tuple(value) if isinstance(value, (tuple, list)) else (value,)
+
+    return {
+        (m.context, forms(m.id)): forms(m.string)
+        for m in catalog
+        if m.id and not m.fuzzy
+    }
+
+
 def test_the_catalog_is_compiled():
+    """The compiled catalog says what the source says. Compared by content,
+    not by the files' dates: git keeps no dates, so a fresh checkout may
+    write the .mo a moment before the .po."""
     assert os.path.exists(MO)
-    assert os.path.getmtime(MO) >= os.path.getmtime(PO)
+    with open(MO, "rb") as f:
+        compiled = read_mo(f)
+    assert _messages(compiled) == _messages(_read(PO))
 
 
 def test_the_catalog_matches_the_extracted_messages():
